@@ -248,7 +248,6 @@
       fill: none;
     }
 
-    /* КНОПКА МИКРОФОНА КАК В MAX */
     #micBtn {
       width: 40px;
       height: 40px;
@@ -599,7 +598,7 @@
       padding: 14px 14px 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
     .msg-row {
       display: flex;
@@ -633,13 +632,16 @@
       filter: brightness(1.08);
     }
 
+    /* КОМПАКТНЫЕ ПУЗЫРИ СООБЩЕНИЙ (КАК НА СКРИНШОТЕ) */
     .msg {
-      max-width: 90%;
-      padding: 14px 18px;
-      border-radius: 22px;
-      font-size: 19px;
-      line-height: 1.5;
+      width: fit-content;
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 20px;
+      font-size: 16.5px;
+      line-height: 1.38;
       word-wrap: break-word;
+      overflow-wrap: break-word;
       cursor: pointer;
       animation: msgPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, outline 0.12s ease;
@@ -652,92 +654,139 @@
       0% { opacity: 0; transform: translateY(12px) scale(0.92); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .msg.out { align-self: flex-end; background: var(--msg-out); border-bottom-right-radius: 6px; transform-origin: right bottom; }
-    .msg.in { align-self: flex-start; background: var(--msg-in); border-bottom-left-radius: 6px; transform-origin: left bottom; }
-    .msg-forwarded { font-size: 14px; color: #93c5fd; margin-bottom: 6px; font-weight: 600; }
-    .msg-reply-quote {
-      border-left: 3.5px solid var(--accent);
-      padding-left: 11px;
-      margin-bottom: 8px;
-      font-size: 15px;
-      opacity: 0.9;
+    .msg.out {
+      align-self: flex-end;
+      background: linear-gradient(115deg, #4b6cb7 0%, #6359b8 55%, #7e4eb8 100%);
+      color: #ffffff;
+      border-bottom-right-radius: 6px;
+      transform-origin: right bottom;
+      box-shadow: 0 2px 10px rgba(99, 89, 184, 0.24);
     }
-    .msg img { max-width: 100%; max-height: 360px; border-radius: 16px; display: block; margin-bottom: 8px; }
+    body.light-theme .msg.out {
+      background: linear-gradient(115deg, #4f78d8 0%, #6c63cc 100%);
+      color: #ffffff;
+    }
+    .msg.in {
+      align-self: flex-start;
+      background: var(--msg-in);
+      border-bottom-left-radius: 6px;
+      transform-origin: left bottom;
+    }
+    .msg-forwarded { font-size: 13px; color: #c7d2fe; margin-bottom: 4px; font-weight: 600; }
+    .msg-reply-quote {
+      border-left: 3px solid rgba(255, 255, 255, 0.75);
+      padding-left: 9px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+      opacity: 0.92;
+    }
+    .msg.in .msg-reply-quote {
+      border-left-color: var(--accent);
+    }
+    .msg img { max-width: 100%; max-height: 320px; border-radius: 14px; display: block; margin-bottom: 6px; }
     .msg-file-box {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: rgba(0, 0, 0, 0.18);
-      padding: 12px 14px;
-      border-radius: 16px;
-      margin-bottom: 6px;
-      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 4px;
+      color: inherit;
       text-decoration: none;
-      font-size: 17px;
+      font-size: 15px;
+    }
+
+    /* ТЕКСТ + ВРЕМЯ + ГАЛОЧКИ В ОДНУ ЛИНИЮ (КАК НА ФОТО) */
+    .msg-body-inline {
+      display: inline;
+    }
+    .msg-text-span {
+      white-space: pre-wrap;
     }
     .msg-meta {
-      font-size: 13px;
-      opacity: 0.8;
-      text-align: right;
-      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      opacity: 0.85;
+      margin-left: 10px;
+      vertical-align: bottom;
+      float: right;
+      margin-top: 4px;
+      line-height: 1;
+      user-select: none;
+    }
+    .msg-meta-block {
       display: flex;
       align-items: center;
       justify-content: flex-end;
       gap: 4px;
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 4px;
+      line-height: 1;
     }
+
+    /* ГАЛОЧКИ СТАТУСА: 1 = НЕ ПРОЧИТАНО, 2 СИНИХ = ПРОЧИТАНО */
     .msg-check-marks {
-      font-weight: 700;
-      letter-spacing: -2px;
-      padding-right: 2px;
-      opacity: 0.78;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.78);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .msg-check-marks svg {
+      height: 12px;
+      width: auto;
+      display: block;
     }
     .msg-check-marks.read {
       color: #38bdf8;
-      opacity: 1;
-    }
-    body.light-theme .msg-check-marks.read {
-      color: #2563eb;
+      filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.45));
     }
 
     .msg-reactions-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 5px;
+      margin-top: 6px;
+      clear: both;
     }
     .react-pill-btn {
       background: rgba(255, 255, 255, 0.16);
-      color: var(--text);
+      color: inherit;
       border: none;
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 14px;
+      padding: 3px 9px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
+    /* ГОЛОСОВЫЕ СООБЩЕНИЯ + КНОПКА РАСШИФРОВКИ ->T */
     .msg.voice-msg-bubble {
       background: linear-gradient(105deg, #5d73eb 0%, #8656c9 100%) !important;
       color: #ffffff !important;
-      padding: 14px 16px 12px;
-      border-radius: 22px;
-      min-width: 310px;
-      max-width: 380px;
+      padding: 12px 14px 10px;
+      border-radius: 20px;
+      min-width: 265px;
+      max-width: 340px;
       box-shadow: 0 4px 16px rgba(93, 115, 235, 0.28);
     }
     .voice-player {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .vp-play-btn {
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #e8ecff;
       color: #5d73eb;
       border: none;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -749,19 +798,19 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
     }
     .vp-wave {
       display: flex;
       align-items: center;
-      gap: 2.5px;
-      height: 28px;
+      gap: 2px;
+      height: 24px;
       cursor: pointer;
     }
     .vp-wave-bar {
       flex: 1;
-      min-width: 2.5px;
+      min-width: 2px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.45);
       transition: background-color 0.12s ease;
@@ -773,7 +822,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12px;
       color: rgba(255, 255, 255, 0.94);
       font-variant-numeric: tabular-nums;
     }
@@ -784,24 +833,29 @@
       flex-shrink: 0;
     }
     .vp-tr-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #ffffff;
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
+      padding: 7px 9px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       line-height: 1;
     }
+    .vp-tr-btn.active {
+      background: #ffffff;
+      color: #5d73eb;
+    }
     .vp-transcript-box {
       margin-top: 8px;
       padding: 8px 11px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.22);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.24);
       font-size: 14px;
       color: #ffffff;
-      line-height: 1.35;
+      line-height: 1.38;
+      user-select: text;
     }
 
     .rec-bar {
@@ -859,8 +913,8 @@
     }
     .composer input[type="text"] {
       border-radius: 22px;
-      padding: 12px 16px;
-      font-size: 18px;
+      padding: 11px 15px;
+      font-size: 16.5px;
       background: var(--surface-2);
       border: none;
       flex: 1;
@@ -2080,6 +2134,10 @@
 
     const MIC_IDLE_SVG = `<svg class="max-mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5 10.5a7 7 0 0 0 14 0"></path><line x1="12" y1="17.5" x2="12" y2="21"></line></svg>`;
 
+    /* АККУРАТНЫЕ SVG-ГАЛОЧКИ (1 = ОТПРАВЛЕНО, 2 СИНИХ = ПРОЧИТАНО) */
+    const SINGLE_CHECK_SVG = `<svg viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 5.2 9.7 12 2.5"/></svg>`;
+    const DOUBLE_CHECK_SVG = `<svg viewBox="0 0 19 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5 6.5 4.7 9.7 11.5 2.5"/><polyline points="6.5 6.5 9.7 9.7 16.5 2.5"/></svg>`;
+
     const defaultState = {
       theme: "dark",
       lang: "Русский",
@@ -3146,11 +3204,17 @@
       });
     };
 
-    const rtcServers = { iceServers: [{ urls: ["stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"] }] };
+    /* ================= СТАБИЛЬНЫЙ WEBRTC ДЛЯ ЗВОНКОВ ================= */
+    const rtcServers = {
+      iceServers: [
+        { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"] }
+      ]
+    };
     let pc = null;
     let localStream = null;
     let screenStream = null;
     let remoteStream = null;
+    let pendingCandidates = [];
     let isSharingScreen = false;
     let isCameraOff = true;
     let activeCallDocId = null;
@@ -3212,6 +3276,14 @@
       callElapsedSec = 0;
       isCallConnected = false;
       updateCallStatusLabel();
+    }
+
+    async function flushPendingCandidates() {
+      if (!pc || !pc.remoteDescription) return;
+      while (pendingCandidates.length > 0) {
+        const cand = pendingCandidates.shift();
+        await pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
+      }
     }
 
     function attachRemoteMedia() {
@@ -3277,10 +3349,12 @@
             acceptCallBtn.style.display = "none";
             startCallTimer();
             await pc.setRemoteDescription(new RTCSessionDescription(data.answer)).catch(() => {});
+            await flushPendingCandidates();
           }
         } else {
           if (data.offer && (!pc.currentRemoteDescription || pc.currentRemoteDescription.sdp !== data.offer.sdp)) {
             await pc.setRemoteDescription(new RTCSessionDescription(data.offer)).catch(() => {});
+            await flushPendingCandidates();
             const ans = await pc.createAnswer();
             await pc.setLocalDescription(ans);
             await updateDoc(callRef, {
@@ -3296,6 +3370,7 @@
       if (pc) {
         try { pc.close(); } catch (_) {}
       }
+      pendingCandidates = [];
       remoteStream = new MediaStream();
       pc = new RTCPeerConnection(rtcServers);
 
@@ -3336,12 +3411,17 @@
         unsubRemoteCandidates();
         unsubRemoteCandidates = null;
       }
-      unsubRemoteCandidates = onSnapshot(remoteCandCol, (snapshot) => {
-        snapshot.docChanges().forEach(change => {
-          if (change.type === "added" && pc && pc.remoteDescription) {
-            pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
+      unsubRemoteCandidates = onSnapshot(remoteCandCol, async (snapshot) => {
+        for (const change of snapshot.docChanges()) {
+          if (change.type === "added" && pc) {
+            const candData = change.doc.data();
+            if (pc.remoteDescription && pc.remoteDescription.type) {
+              await pc.addIceCandidate(new RTCIceCandidate(candData)).catch(() => {});
+            } else {
+              pendingCandidates.push(candData);
+            }
           }
-        });
+        }
       });
 
       return pc;
@@ -3455,8 +3535,7 @@
           cleanupCall();
           return;
         }
-        // Если звонок приняли на другом устройстве того же аккаунта, закрываем входящее окно здесь
-        if (latest.status === "connected" && acceptCallBtn.style.display === "flex") {
+        if (latest.status === "connected" && acceptCallBtn.style.display === "flex" && !pc) {
           cleanupCall();
         }
       });
@@ -3534,8 +3613,14 @@
 
     acceptCallBtn.onclick = async () => {
       if (!activeCallDocId) return;
+      soundFX.ensureCtx();
       soundFX.stop();
       acceptCallBtn.style.display = "none";
+
+      if (unsubActiveCall) {
+        unsubActiveCall();
+        unsubActiveCall = null;
+      }
 
       const callRef = doc(db, "calls", activeCallDocId);
       const callSnap = await getDoc(callRef);
@@ -3567,6 +3652,8 @@
       }
 
       await pc.setRemoteDescription(new RTCSessionDescription(callData.offer));
+      await flushPendingCandidates();
+
       const answerDescription = await pc.createAnswer();
       await pc.setLocalDescription(answerDescription);
 
@@ -3724,6 +3811,7 @@
       soundFX.stop();
       acceptCallBtn.style.display = "none";
       stopCallTimer();
+      pendingCandidates = [];
       try {
         if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
       } catch (_) {}
@@ -3838,6 +3926,7 @@
       reader.readAsDataURL(file);
     };
 
+    /* ================= ЗАПИСЬ ГОЛОСА + РАСШИФРОВКА В ТЕКСТ ================= */
     let mediaRecorder = null;
     let recStream = null;
     let audioChunks = [];
@@ -3845,6 +3934,55 @@
     let recSeconds = 0;
     let recInterval = null;
     let discardRequested = false;
+    let speechRec = null;
+    let recognizedVoiceText = "";
+    let interimVoiceText = "";
+
+    function startSpeechRecognition() {
+      recognizedVoiceText = "";
+      interimVoiceText = "";
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return;
+      try {
+        speechRec = new SpeechRec();
+        speechRec.lang = appPrefs.lang === "English" ? "en-US" : "ru-RU";
+        speechRec.continuous = true;
+        speechRec.interimResults = true;
+        speechRec.onresult = (event) => {
+          let finalPart = "";
+          let interimPart = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const tr = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalPart += tr + " ";
+            } else {
+              interimPart += tr;
+            }
+          }
+          if (finalPart) recognizedVoiceText += finalPart;
+          interimVoiceText = interimPart;
+        };
+        speechRec.onerror = () => {};
+        speechRec.onend = () => {
+          if (recState === "recording" && speechRec) {
+            try { speechRec.start(); } catch (_) {}
+          }
+        };
+        speechRec.start();
+      } catch (_) {
+        speechRec = null;
+      }
+    }
+
+    function stopSpeechRecognition() {
+      const fullText = (recognizedVoiceText + " " + interimVoiceText).trim();
+      if (speechRec) {
+        const ref = speechRec;
+        speechRec = null;
+        try { ref.stop(); } catch (_) {}
+      }
+      return fullText;
+    }
 
     function startRecTimer() {
       clearInterval(recInterval);
@@ -3863,10 +4001,13 @@
 
     function resetRecordingUI() {
       stopRecTimer();
+      stopSpeechRecognition();
       recSeconds = 0;
       recState = "idle";
       discardRequested = false;
       audioChunks = [];
+      recognizedVoiceText = "";
+      interimVoiceText = "";
       recControlsBar.classList.remove("active");
       pauseRecBtn.textContent = "❚❚ Пауза";
       micBtn.classList.remove("is-recording");
@@ -3890,6 +4031,7 @@
 
           mediaRecorder.onstop = async () => {
             if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
+            const transcriptCaptured = stopSpeechRecognition();
             const shouldDiscard = discardRequested;
             const finalSec = recSeconds;
             const chunksCopy = [...audioChunks];
@@ -3903,7 +4045,8 @@
               await sendMessageToChat(currentChatId, {
                 type: "audio",
                 audioData: reader.result,
-                durationSec: Math.max(1, finalSec)
+                durationSec: Math.max(1, finalSec),
+                transcript: transcriptCaptured || ""
               }, "🎤 Голосовое");
             };
             reader.readAsDataURL(blob);
@@ -3918,6 +4061,7 @@
           micBtn.textContent = "➤";
           recControlsBar.classList.add("active");
           startRecTimer();
+          startSpeechRecognition();
         } catch (err) {
           alert("Нет доступа к микрофону: " + err.message);
         }
@@ -3934,11 +4078,13 @@
       if (recState === "recording" && mediaRecorder.state === "recording") {
         mediaRecorder.pause();
         recState = "paused";
+        if (speechRec) { try { speechRec.stop(); } catch (_) {} }
         pauseRecBtn.textContent = "▶ Продолжить";
         recTimerText.textContent = `Пауза ${formatSec(recSeconds)}`;
       } else if (recState === "paused" && mediaRecorder.state === "paused") {
         mediaRecorder.resume();
         recState = "recording";
+        if (speechRec) { try { speechRec.start(); } catch (_) {} }
         pauseRecBtn.textContent = "❚❚ Пауза";
         recTimerText.textContent = `Запись ${formatSec(recSeconds)}`;
       }
@@ -4081,6 +4227,7 @@
         imageData: selectedMessage.imageData || "",
         audioData: selectedMessage.audioData || "",
         durationSec: selectedMessage.durationSec || 0,
+        transcript: selectedMessage.transcript || "",
         fileName: selectedMessage.fileName || "",
         fileSize: selectedMessage.fileSize || "",
         fileData: selectedMessage.fileData || "",
@@ -4109,6 +4256,7 @@
             imageData: selectedMessage.imageData || "",
             audioData: selectedMessage.audioData || "",
             durationSec: selectedMessage.durationSec || 0,
+            transcript: selectedMessage.transcript || "",
             fileName: selectedMessage.fileName || "",
             fileSize: selectedMessage.fileSize || "",
             fileData: selectedMessage.fileData || "",
@@ -4132,7 +4280,7 @@
     function renderCheckMarks(m, isOut, chatInfo) {
       if (!isOut) return "";
       const isRead = Boolean(m.read || chatInfo.isFavorites);
-      return `<span class="msg-check-marks ${isRead ? "read" : ""}">${isRead ? "✓✓" : "✓"}</span>`;
+      return `<span class="msg-check-marks ${isRead ? "read" : ""}" title="${isRead ? "Прочитано" : "Отправлено"}">${isRead ? DOUBLE_CHECK_SVG : SINGLE_CHECK_SVG}</span>`;
     }
 
     function openChat(chatId, chatInfo) {
@@ -4248,13 +4396,26 @@
         const editedMark = m.edited ? `<span>ред.</span>` : "";
         const checkMarksHtml = renderCheckMarks(m, isOut, chatInfo);
 
+        const reactionsObj = m.reactions || {};
+        const reactEntries = Object.entries(reactionsObj).filter(([, c]) => c > 0);
+        const reactionsHtml = reactEntries.length
+          ? `<div class="msg-reactions-row">${reactEntries.map(([emo, cnt]) => `<button type="button" class="react-pill-btn">${emo} ${cnt}</button>`).join("")}</div>`
+          : "";
+
         let contentHtml = "";
 
         if (m.type === "image" && m.imageData) {
-          contentHtml = `<img src="${m.imageData}" alt="Фото" />`;
+          contentHtml = `
+            <img src="${m.imageData}" alt="Фото" />
+            ${reactionsHtml}
+            <div class="msg-meta-block">${editedMark}<span>${time}</span>${checkMarksHtml}</div>
+          `;
         } else if (isVoice) {
           const totalDur = formatSec(m.durationSec || 0);
           const barsHtml = WAVE_HEIGHTS.map(h => `<span class="vp-wave-bar" style="height:${h}%"></span>`).join("");
+          const transcriptText = (m.transcript || "").trim()
+            ? escapeHtml(m.transcript.trim())
+            : "Речь не распознана (попробуйте записать ближе к микрофону)";
           contentHtml = `
             <div class="voice-player">
               <button type="button" class="vp-play-btn" title="Воспроизвести / Пауза">▶</button>
@@ -4262,31 +4423,34 @@
                 <div class="vp-wave">${barsHtml}</div>
                 <div class="vp-bottom-row">
                   <span class="vp-time">${totalDur}</span>
-                  <span>${time} ${checkMarksHtml}</span>
+                  <span style="display:inline-flex; align-items:center; gap:4px;">${time} ${checkMarksHtml}</span>
                 </div>
               </div>
               <div class="vp-right-actions">
-                <button type="button" class="vp-tr-btn" title="Текст">→T</button>
+                <button type="button" class="vp-tr-btn" title="Расшифровать в текст">→T</button>
               </div>
               <audio preload="metadata" src="${m.audioData}" style="display:none;"></audio>
             </div>
-            <div class="vp-transcript-box" style="display:none;">🎤 Голосовое сообщение (${totalDur})</div>
+            <div class="vp-transcript-box" style="display:none;">${transcriptText}</div>
+            ${reactionsHtml}
           `;
         } else if (m.type === "file" && m.fileData) {
-          contentHtml = `<a class="msg-file-box" href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}"><span>📄</span><div><div style="font-weight:600;">${escapeHtml(m.fileName || "Файл")}</div><div style="font-size:13px; color:var(--text-muted);">${escapeHtml(m.fileSize || "")}</div></div></a>`;
+          contentHtml = `
+            <a class="msg-file-box" href="${m.fileData}" download="${escapeHtml(m.fileName || "file")}"><span>📄</span><div><div style="font-weight:600;">${escapeHtml(m.fileName || "Файл")}</div><div style="font-size:12px; opacity:0.8;">${escapeHtml(m.fileSize || "")}</div></div></a>
+            ${reactionsHtml}
+            <div class="msg-meta-block">${editedMark}<span>${time}</span>${checkMarksHtml}</div>
+          `;
         } else {
-          contentHtml = `<div>${escapeHtml(m.text || "")}</div>`;
+          contentHtml = `
+            <div class="msg-body-inline">
+              <span class="msg-text-span">${escapeHtml(m.text || "")}</span>
+              <span class="msg-meta">${editedMark}<span>${time}</span>${checkMarksHtml}</span>
+            </div>
+            ${reactionsHtml}
+          `;
         }
 
-        const reactionsObj = m.reactions || {};
-        const reactEntries = Object.entries(reactionsObj).filter(([, c]) => c > 0);
-        const reactionsHtml = reactEntries.length
-          ? `<div class="msg-reactions-row">${reactEntries.map(([emo, cnt]) => `<button type="button" class="react-pill-btn">${emo} ${cnt}</button>`).join("")}</div>`
-          : "";
-
-        const metaHtml = isVoice ? "" : `<div class="msg-meta">${editedMark}<span>${time}</span>${checkMarksHtml}</div>`;
-
-        div.innerHTML = `${fwdHtml}${replyHtml}${contentHtml}${reactionsHtml}${metaHtml}`;
+        div.innerHTML = `${fwdHtml}${replyHtml}${contentHtml}`;
 
         if (isVoice) {
           const playBtn = div.querySelector(".vp-play-btn");
@@ -4339,7 +4503,9 @@
           trBtn.onclick = (ev) => {
             ev.stopPropagation();
             if (isMultiSelectMode) { toggleSelection(ev); return; }
-            trBox.style.display = trBox.style.display === "none" ? "block" : "none";
+            const isOpen = trBox.style.display !== "none";
+            trBox.style.display = isOpen ? "none" : "block";
+            trBtn.classList.toggle("active", !isOpen);
           };
 
           waveEl.onclick = (ev) => {
@@ -4404,7 +4570,7 @@
       } else if (tab === "audio") {
         const auds = currentMessages.filter(m => m.type === "audio" && m.audioData);
         box.innerHTML = auds.length
-          ? auds.map(m => `<div class="archive-item">🎤 Голосовое • ${formatSec(m.durationSec || 0)}</div>`).join("")
+          ? auds.map(m => `<div class="archive-item">🎤 Голосовое • ${formatSec(m.durationSec || 0)}${m.transcript ? ` — «${escapeHtml(m.transcript)}»` : ""}</div>`).join("")
           : `<div class="empty-state">Нет голосовых</div>`;
       } else if (tab === "links") {
         const links = currentMessages.filter(m => m.type === "text" && /(https?:\/\/[^\s]+)/i.test(m.text || ""));
