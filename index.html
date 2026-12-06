@@ -167,6 +167,114 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* ЭКРАН УСТАНОВКИ ЯРЛЫКА (PWA / DESKTOP) */
+    .install-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: radial-gradient(circle at 50% 18%, rgba(59, 130, 246, 0.22) 0%, #0f1013 62%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .install-gate-overlay.active {
+      display: flex;
+      animation: screenFade 0.22s ease-out;
+    }
+    .install-gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: #181a1f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 26px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .install-gate-badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+    }
+    .install-gate-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: #f5f7fa;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+    }
+    .install-gate-desc {
+      font-size: 14px;
+      color: #9ca3af;
+      line-height: 1.48;
+    }
+    .install-steps-box {
+      width: 100%;
+      background: #22252c;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-align: left;
+    }
+    .install-step-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13.5px;
+      color: #e5e7eb;
+      line-height: 1.38;
+    }
+    .install-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #3b82f6;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .install-native-btn {
+      width: 100%;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+      color: #ffffff !important;
+      cursor: pointer;
+    }
+    .install-continue-btn {
+      width: 100%;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.16s ease;
+    }
+    .install-continue-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
     .auth-container {
       flex: 1;
       display: flex;
@@ -632,7 +740,6 @@
       filter: brightness(1.08);
     }
 
-    /* КОМПАКТНЫЕ ПУЗЫРИ СООБЩЕНИЙ (КАК НА СКРИНШОТЕ) */
     .msg {
       width: fit-content;
       max-width: 82%;
@@ -697,7 +804,6 @@
       font-size: 15px;
     }
 
-    /* ТЕКСТ + ВРЕМЯ + ГАЛОЧКИ В ОДНУ ЛИНИЮ (КАК НА ФОТО) */
     .msg-body-inline {
       display: inline;
     }
@@ -728,7 +834,6 @@
       line-height: 1;
     }
 
-    /* ГАЛОЧКИ СТАТУСА: 1 = НЕ ПРОЧИТАНО, 2 СИНИХ = ПРОЧИТАНО */
     .msg-check-marks {
       display: inline-flex;
       align-items: center;
@@ -764,7 +869,6 @@
       cursor: pointer;
     }
 
-    /* ГОЛОСОВЫЕ СООБЩЕНИЯ + КНОПКА РАСШИФРОВКИ ->T */
     .msg.voice-msg-bubble {
       background: linear-gradient(105deg, #5d73eb 0%, #8656c9 100%) !important;
       color: #ffffff !important;
@@ -1394,6 +1498,25 @@
 </head>
 <body>
 
+  <!-- ЭКРАН ПРЕДЛОЖЕНИЯ ДОБАВИТЬ ЯРЛЫК НА ЭКРАН ДОМОЙ / РАБОЧИЙ СТОЛ -->
+  <div id="installGateOverlay" class="install-gate-overlay">
+    <div class="install-gate-card">
+      <div class="logo-box" style="width:68px; height:68px; font-size:30px;">N</div>
+      <div id="installPlatformBadge" class="install-gate-badge">Установка приложения</div>
+      <div id="installGateTitle" class="install-gate-title">Добавь NoxCool на экран «Домой»</div>
+      <div id="installGateDesc" class="install-gate-desc">
+        Установи ярлык на главный экран, чтобы мессенджер открывался на весь экран без рамок браузера и мгновенно присылал уведомления.
+      </div>
+      <div id="installStepsBox" class="install-steps-box"></div>
+      <button type="button" id="installNativeTriggerBtn" class="install-native-btn" style="display:none;">
+        📲 Установить приложение
+      </button>
+      <button type="button" id="continueInBrowserBtn" class="install-continue-btn" disabled>
+        Продолжить в браузере (5 сек)
+      </button>
+    </div>
+  </div>
+
   <!-- 1. ВХОД ПО ПОЧТЕ -->
   <div id="authScreen" class="screen">
     <div class="auth-container">
@@ -2002,6 +2125,100 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    /* ================= ПРОВЕРКА УСТАНОВКИ ЯРЛЫКА (iOS / ANDROID / ПК) ================= */
+    (function initInstallGate() {
+      const overlay = document.getElementById("installGateOverlay");
+      const badgeEl = document.getElementById("installPlatformBadge");
+      const titleEl = document.getElementById("installGateTitle");
+      const descEl = document.getElementById("installGateDesc");
+      const stepsBox = document.getElementById("installStepsBox");
+      const nativeBtn = document.getElementById("installNativeTriggerBtn");
+      const continueBtn = document.getElementById("continueInBrowserBtn");
+
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true ||
+        document.referrer.includes("android-app://");
+
+      if (isStandalone) return;
+
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+
+      let deferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        nativeBtn.style.display = "block";
+      });
+
+      nativeBtn.onclick = async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          overlay.classList.remove("active");
+        }
+      };
+
+      window.addEventListener("appinstalled", () => {
+        overlay.classList.remove("active");
+      });
+
+      if (isIOS) {
+        badgeEl.textContent = "iPhone / iPad";
+        titleEl.textContent = "Добавь NoxCool на экран «Домой»";
+        descEl.textContent = "На iPhone приложение работает как настоящий мессенджер только после добавления ярлыка на экран «Домой».";
+        stepsBox.innerHTML = `
+          <div class="install-step-row"><span class="install-step-num">1</span><span>Нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) на панели Safari.</span></div>
+          <div class="install-step-row"><span class="install-step-num">2</span><span>Пролистай меню вниз и выбери <b>«На экран „Домой“»</b>.</span></div>
+          <div class="install-step-row"><span class="install-step-num">3</span><span>Нажми <b>«Добавить»</b> в правом верхнем углу и запускай NoxCool с рабочего стола.</span></div>
+        `;
+      } else if (isAndroid) {
+        badgeEl.textContent = "Android";
+        titleEl.textContent = "Установи ярлык NoxCool на главный экран";
+        descEl.textContent = "Добавь NoxCool на экран «Домой», чтобы открывать мессенджер в один тап без адресной строки браузера.";
+        stepsBox.innerHTML = `
+          <div class="install-step-row"><span class="install-step-num">1</span><span>Нажми кнопку <b>«Установить приложение»</b> ниже или меню <b>⋮</b> в правом верхнем углу браузера.</span></div>
+          <div class="install-step-row"><span class="install-step-num">2</span><span>Выбери <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>.</span></div>
+          <div class="install-step-row"><span class="install-step-num">3</span><span>Подтверди добавление и открывай NoxCool с экрана «Домой».</span></div>
+        `;
+      } else {
+        badgeEl.textContent = "ПК / Компьютер";
+        titleEl.textContent = "Добавь ярлык NoxCool на рабочий стол";
+        descEl.textContent = "Установи NoxCool как отдельное окно на ПК для быстрого доступа к чатам, звонкам и 4K демонстрации экрана.";
+        stepsBox.innerHTML = `
+          <div class="install-step-row"><span class="install-step-num">1</span><span>Нажми значок <b>установки (⊕ / 🖥)</b> в правой части адресной строки браузера или кнопку ниже.</span></div>
+          <div class="install-step-row"><span class="install-step-num">2</span><span>Подтверди <b>«Установить»</b>, чтобы ярлык появился на рабочем столе и в панели задач.</span></div>
+        `;
+      }
+
+      overlay.classList.add("active");
+
+      let secondsLeft = 5;
+      continueBtn.disabled = true;
+      continueBtn.textContent = `Продолжить в браузере (${secondsLeft} сек)`;
+
+      const countdownTimer = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft > 0) {
+          continueBtn.textContent = `Продолжить в браузере (${secondsLeft} сек)`;
+        } else {
+          clearInterval(countdownTimer);
+          continueBtn.disabled = false;
+          continueBtn.textContent = "Продолжить в браузере";
+        }
+      }, 1000);
+
+      continueBtn.onclick = () => {
+        if (continueBtn.disabled) return;
+        clearInterval(countdownTimer);
+        overlay.classList.remove("active");
+      };
+    })();
+
     const firebaseConfig = {
       apiKey: "AIzaSyArOVDjvccNhH_TQABwbJre-yOoAGiznDA",
       authDomain: "noxcool.firebaseapp.com",
@@ -2030,7 +2247,7 @@
 
     document.addEventListener("pointerdown", (e) => {
       const target = e.target.closest("button, .msg, .list-row, .menu-row, .profile-banner, .switch");
-      if (!target) return;
+      if (!target || target.disabled) return;
       const ripple = document.createElement("span");
       ripple.className = "tap-ripple";
       ripple.style.left = `${e.clientX}px`;
@@ -2134,7 +2351,6 @@
 
     const MIC_IDLE_SVG = `<svg class="max-mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5 10.5a7 7 0 0 0 14 0"></path><line x1="12" y1="17.5" x2="12" y2="21"></line></svg>`;
 
-    /* АККУРАТНЫЕ SVG-ГАЛОЧКИ (1 = ОТПРАВЛЕНО, 2 СИНИХ = ПРОЧИТАНО) */
     const SINGLE_CHECK_SVG = `<svg viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 5.2 9.7 12 2.5"/></svg>`;
     const DOUBLE_CHECK_SVG = `<svg viewBox="0 0 19 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5 6.5 4.7 9.7 11.5 2.5"/><polyline points="6.5 6.5 9.7 9.7 16.5 2.5"/></svg>`;
 
@@ -3204,7 +3420,6 @@
       });
     };
 
-    /* ================= СТАБИЛЬНЫЙ WEBRTC ДЛЯ ЗВОНКОВ ================= */
     const rtcServers = {
       iceServers: [
         { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"] }
@@ -3926,7 +4141,6 @@
       reader.readAsDataURL(file);
     };
 
-    /* ================= ЗАПИСЬ ГОЛОСА + РАСШИФРОВКА В ТЕКСТ ================= */
     let mediaRecorder = null;
     let recStream = null;
     let audioChunks = [];
